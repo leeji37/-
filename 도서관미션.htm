@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>도서관 미션 앱</title>
+<style>
+  body { font-family: sans-serif; text-align: center; padding: 20px; }
+  .hidden { display: none; }
+  button { padding: 10px 20px; font-size: 16px; margin-top: 10px; }
+  input { padding: 8px; font-size: 16px; }
+</style>
+</head>
+<body>
+
+<h1>📚 도서관 미션</h1>
+
+<!-- 미션 화면 -->
+<div id="mission-screen">
+  <p id="mission-text"></p>
+  <input type="text" id="answer" placeholder="정답 입력">
+  <br>
+  <button onclick="checkAnswer()">제출</button>
+  <p id="feedback"></p>
+</div>
+
+<!-- 완료 화면 -->
+<div id="success-screen" class="hidden">
+  <h2>🎉 모든 미션 완료!</h2>
+  <p>수고했어요! 보물을 찾았습니다.</p>
+</div>
+
+<script>
+const missions = [
+  { text: "미션 1: '해님 달님' 동화에서 나오는 동물은?", answer: "호랑이" },
+  { text: "미션 2: '신데렐라' 이야기에서 잃어버린 것은?", answer: "유리구두" },
+  { text: "미션 3: '백설공주' 이야기에서 먹으면 안 되는 것은?", answer: "사과" },
+  { text: "미션 4: '피터팬'이 사는 곳은?", answer: "네버랜드" },
+  { text: "미션 5: '이상한 나라의 앨리스'에서 앨리스가 처음 만난 동물은?", answer: "토끼" }
+];
+
+let currentMission = 0;
+
+function showMission() {
+  if (currentMission < missions.length) {
+    document.getElementById('mission-screen').classList.remove('hidden');
+    document.getElementById('success-screen').classList.add('hidden');
+    document.getElementById('mission-text').innerText = missions[currentMission].text;
+    document.getElementById('answer').value = "";
+    document.getElementById('feedback').innerText = "";
+  } else {
+    document.getElementById('mission-screen').classList.add('hidden');
+    document.getElementById('success-screen').classList.remove('hidden');
+  }
+}
+
+function checkAnswer() {
+  const ans = document.getElementById('answer').value.trim();
+  if (ans === missions[currentMission].answer) {
+    document.getElementById('feedback').innerText = "정답입니다! 다음 문제로 이동합니다.";
+    setTimeout(() => {
+      currentMission++;
+      showMission();
+    }, 800);
+  } else {
+    document.getElementById('feedback').innerText = "다시 시도해보세요.";
+  }
+}
+
+showMission();
+</script>
+
+</body>
+</html>
